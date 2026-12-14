@@ -1,0 +1,194 @@
+# Кабінет MovaSvitla (Sveltia CMS)
+# Репозиторій: github.com/Gibson912/movasvitla-site
+backend:
+  name: github
+  repo: Gibson912/movasvitla-site
+  branch: main
+
+media_folder: img
+public_folder: img
+
+collections:
+  - name: shop
+    label: Обладнання
+    files:
+      - name: products
+        label: Інвертори, батареї, комплекти
+        file: data/products.json
+        fields:
+          - name: items
+            label: Товари
+            label_singular: товар
+            widget: list
+            summary: "{{fields.n}} — {{fields.p}} грн"
+            fields:
+              - name: c
+                label: Категорія
+                widget: select
+                options:
+                  - { label: Інвертор, value: inv }
+                  - { label: Батарея, value: bat }
+                  - { label: Комплект, value: kit }
+              - { name: n, label: Назва на сайті, widget: string }
+              - name: p
+                label: Ціна в гривнях
+                widget: number
+                value_type: int
+              - name: img
+                label: Фото
+                widget: image
+                required: false
+                hint: "Краще на білому фоні. Для красивої обробки фото надсилайте в чат."
+              - name: t
+                label: Плашка
+                widget: string
+                required: false
+                hint: "Наприклад: Топ продажів, Кращий вибір, Новинка. Порожньо — без плашки."
+              - name: s
+                label: Статус
+                widget: string
+                required: false
+                hint: "Порожньо — в наявності. Або: Під замовлення, Надходження 20.12. Товар зі статусом не бере калькулятор."
+              - name: m
+                label: Повна модель
+                widget: string
+                required: false
+              - name: type
+                label: Тип інвертора
+                widget: select
+                required: false
+                options: [гібридний, автономний]
+              - name: kw
+                label: Потужність інвертора, кВт
+                widget: string
+                required: false
+                hint: "Число, наприклад 6 або 6,5"
+              - name: ph
+                label: Фази
+                widget: select
+                required: false
+                options:
+                  - { label: 1 фаза, value: 1 }
+                  - { label: 3 фази, value: 3 }
+              - name: mppt
+                label: Кількість MPPT
+                widget: number
+                value_type: int
+                required: false
+              - name: kwh
+                label: Ємність батареї
+                widget: string
+                required: false
+                hint: "Наприклад: 5,12 кВт·год"
+              - name: v
+                label: Напруга батареї
+                widget: string
+                required: false
+                hint: "Наприклад: 51,2 В"
+              - name: x
+                label: Особливості батареї
+                widget: string
+                required: false
+              - name: d
+                label: Опис (для комплектів)
+                widget: text
+                required: false
+              - name: sp
+                label: Склад комплекту
+                widget: list
+                required: false
+                summary: "{{fields.k}}: {{fields.v}}"
+                fields:
+                  - { name: k, label: Що, widget: string }
+                  - { name: v, label: Деталі, widget: string }
+
+  - name: pricelist
+    label: Прайс на роботи
+    files:
+      - name: prices
+        label: Прайс
+        file: data/prices.json
+        fields:
+          - name: groups
+            label: Групи
+            label_singular: групу
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Назва групи, widget: string }
+              - name: rows
+                label: Роботи
+                label_singular: роботу
+                widget: list
+                summary: "{{fields.name}} — {{fields.price}}"
+                fields:
+                  - { name: name, label: Робота, widget: string }
+                  - name: price
+                    label: Ціна
+                    widget: string
+                    hint: "Як на сайті: 160 грн, від 500 грн, 42 грн/м"
+
+  - name: portfolio
+    label: Наші роботи
+    files:
+      - name: works
+        label: Фото робіт
+        file: data/works.json
+        fields:
+          - name: items
+            label: Роботи
+            label_singular: роботу
+            widget: list
+            summary: "{{fields.t}}"
+            fields:
+              - { name: img, label: Фото, widget: image }
+              - { name: t, label: Назва, widget: string, hint: "Наприклад: Щит на 36 модулів, квартира" }
+              - { name: d, label: Опис, widget: text, required: false }
+
+  - name: lighting
+    label: Світильники Tevi
+    files:
+      - name: lamps
+        label: Моделі Tevi
+        file: data/lamps.json
+        fields:
+          - name: items
+            label: Моделі
+            label_singular: модель
+            widget: list
+            summary: "{{fields.n}}"
+            fields:
+              - { name: n, label: Назва, widget: string }
+              - { name: d, label: Опис, widget: text }
+              - { name: p, label: Ціна, widget: string, hint: "Наприклад: 3 500 грн або Ціна за запитом" }
+              - { name: img, label: Фото, widget: image, required: false }
+              - name: k
+                label: Малюнок, якщо немає фото
+                widget: select
+                options:
+                  - { label: Настільна, value: t }
+                  - { label: Торшер, value: f }
+                  - { label: Розумний торшер, value: s }
+              - { name: t, label: Плашка, widget: string, required: false }
+
+  - name: settings
+    label: Налаштування
+    files:
+      - name: contacts
+        label: Контакти та знижка
+        file: data/settings.json
+        fields:
+          - { name: phone, label: Телефон, widget: string }
+          - { name: telegram, label: Telegram (нік без @), widget: string, required: false }
+          - { name: viber, label: Viber (380XXXXXXXXX), widget: string, required: false }
+          - { name: instagram, label: Instagram (нік без @), widget: string, required: false }
+          - { name: hours, label: Графік роботи, widget: string, required: false }
+          - name: discount
+            label: Знижка на монтаж при купівлі обладнання, %
+            widget: number
+            value_type: int
+          - name: formEndpoint
+            label: Адреса для заявок (Formspree)
+            widget: string
+            required: false
+            hint: "Поки порожньо — заявки відкриваються в Telegram."
